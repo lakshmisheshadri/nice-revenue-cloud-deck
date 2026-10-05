@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NICE Revenue Cloud Estimates</title>
+<style>
+  :root {
+    --sf-navy:        #001E5B;
+    --sf-type:        #002775;
+    --sf-container:   #022AC0;
+    --sf-blue:        #066AFE;
+    --sf-cloud:       #00B3FF;
+    --sf-cloud-80:    #90D0FE;
+    --sf-bg:          #CFE9FE;
+    --sf-light-bg:    #EAF5FE;
+    --sf-text:        #002775;
+    --sf-text-weak:   #4A5578;
+    --ext-teal:       #06A59A;  --ext-teal-80: #04E1CB;  --ext-teal-95:   #DEF9F3;
+    --ext-yellow:     #FCC003;  --ext-yellow-70: #E4A201; --ext-yellow-95: #FBF3E0;
+    --ext-pink:       #FF538A;  --ext-pink-40: #B60554;  --ext-pink-95:   #FEF0F3;
+    --ext-violet:     #D17DFE;  --ext-violet-30: #730394; --ext-violet-95: #F9F0FF;
+    --sf-ok:      #2E844A;  --sf-ok-bg:      #EAFCE9;
+    --sf-warn:    #DD7A01;  --sf-warn-bg:    #FFF7E6;
+    --sf-bad:     #BA0517;  --sf-bad-bg:     #FDECEB;
+    --sf-neutral: #94A3B3;  --sf-neutral-bg: #F3F6FA;
+    --client-primary: #2E7D32;
+    --client-dark:    #1B5E20;
+    --font-heading: 'ITC Avant Garde Gothic Demi', 'Avant Garde', 'Century Gothic', 'Salesforce Sans', 'Source Sans 3', Arial, sans-serif;
+    --font-body:    'Salesforce Sans', 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+    --fs-title: 54px; --fs-subtitle: 36px; --fs-l1: 30px; --fs-cat: 26px; --fs-l2: 24px; --fs-desc: 22px; --fs-body: 16px;
+    --space-xs: 4px;  --space-sm: 8px;  --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px;
+    --radius-sm: 4px; --radius-md: 8px; --radius-lg: 16px; --shadow-brand: 2.6px 9.7px 25px rgba(6,106,254,0.15);
+  }
+  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:var(--font-body); color:var(--sf-text); -webkit-font-smoothing:antialiased; line-height:1.55; }
+  h1,h2,h3,.sz-title,.sz-stat-num { font-family:var(--font-heading); color:var(--sf-navy); line-height:1.15; }
+  a { color:var(--sf-blue); }
+  :focus-visible { outline:3px solid var(--sf-blue); outline-offset:2px; border-radius:2px; }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  .sz-card { background:#fff; border-radius:var(--radius-md); padding:var(--space-lg); box-shadow:var(--shadow-brand); }
+  .sz-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--space-md); }
+  .sz-stat { background:#fff; border-radius:var(--radius-md); padding:var(--space-lg) var(--space-md); text-align:center; box-shadow:var(--shadow-brand); }
+  .sz-stat-num { font-size:var(--fs-title); color:var(--client-primary); }
+  .sz-stat-lbl { font-size:14px; color:var(--sf-text-weak); margin-top:var(--space-xs); }
+  .sz-table { width:100%; border-collapse:collapse; background:#fff; border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-brand); }
+  .sz-table th { background:var(--sf-container); color:#fff; font-family:var(--font-heading); text-align:left; padding:var(--space-sm) var(--space-md); font-size:14px; }
+  .sz-table td { padding:var(--space-sm) var(--space-md); border-top:1px solid var(--sf-light-bg); }
+  .sz-table tbody tr:nth-child(even) { background:var(--sf-light-bg); }
+  .sz-tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px; line-height:1.6; }
+  .sz-tag--critical { background:var(--ext-pink-95); color:var(--ext-pink-40); }
+  .sz-tag--high     { background:var(--ext-yellow-95); color:var(--ext-yellow-70); }
+  .sz-tag--medium   { background:var(--ext-yellow-95); color:var(--ext-yellow-70); }
+  .sz-tag--low      { background:var(--ext-teal-95); color:var(--ext-teal); }
+  .sz-tag--info     { background:var(--sf-light-bg); color:var(--sf-blue); }
+  .sz-tag--sz-s  { background:var(--sf-light-bg); color:var(--sf-blue); }
+  .sz-tag--sz-m  { background:#DCEBFF; color:var(--sf-blue); }
+  .sz-tag--sz-l  { background:var(--sf-cloud); color:var(--sf-navy); }
+  .sz-tag--sz-xl { background:var(--sf-container); color:#fff; }
+  .sz-timeline { display:flex; gap:2px; border-radius:var(--radius-sm); overflow:hidden; box-shadow:var(--shadow-brand); }
+  .sz-phase { flex:1; padding:var(--space-md); color:#fff; text-align:center; font-size:14px; }
+  .sz-phase:nth-child(1){background:var(--sf-navy);} .sz-phase:nth-child(2){background:var(--sf-container);} .sz-phase:nth-child(3){background:var(--sf-blue);} .sz-phase:nth-child(4){background:var(--sf-cloud);} .sz-phase-name { font-family:var(--font-heading); }
+  .sz-phase-dur { opacity:.85; font-size:12px; }
+  .sz-chips { display:flex; flex-wrap:wrap; gap:var(--space-xs); }
+  .sz-chip { background:var(--sf-light-bg); color:var(--sf-container); border:1px solid var(--sf-cloud-80); border-radius:999px; padding:4px 12px; font-size:13px; }
+  .sz-panorama { position:relative; background:var(--sf-cloud); color:var(--sf-navy); padding:var(--space-2xl) var(--space-xl); text-align:center; border-radius:var(--radius-lg); box-shadow:var(--shadow-brand); overflow:hidden; }
+  .sz-panorama--navy { background:linear-gradient(135deg,var(--sf-navy),var(--sf-container)); color:#fff; }
+  .sz-panorama h2 { color:inherit; }
+  .shot-btn{position:absolute;top:14px;right:16px;font-size:11px;font-weight:600;color:var(--sf-blue);background:#fff;border:1px solid var(--sf-cloud-80);border-radius:5px;padding:4px 9px;cursor:pointer;z-index:2}
+  .shot-btn:hover{background:var(--sf-light-bg)}
+  [data-shot]{background:#fff;position:relative}
+  @media print{ .shot-btn{display:none} }
+  html,body { height:100%; }
+  body { background:var(--sf-navy); overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .slide { width:1280px; height:720px; background:var(--sf-light-bg); position:relative; display:none; flex-direction:column; padding:32px 40px 28px; overflow:hidden; transform:scale(var(--scale,1)); transform-origin:center center; }
+  .slide.active { display:flex; }
+  .slide::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--client-primary),var(--sf-cloud)); }
+  .slide-eyebrow { font-family:var(--font-heading); font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--sf-blue); }
+  .slide-title { font-size:22px; margin:4px 0 12px; line-height:1.25; }
+  .cmp { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border-radius:8px; overflow:hidden; box-shadow:var(--shadow-brand); flex:1; }
+  .cmp th { font-family:var(--font-heading); font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding:10px 14px; text-align:left; }
+  .cmp th:nth-child(1) { background:var(--ext-pink-40); color:#fff; width:18%; }
+  .cmp th:nth-child(2) { background:var(--sf-navy); color:#fff; width:38%; }
+  .cmp th:nth-child(3) { background:var(--client-primary); color:#fff; width:44%; }
+  .cmp td { padding:11px 14px; font-size:13px; line-height:1.4; color:var(--sf-text); vertical-align:top; border-top:1px solid var(--sf-light-bg); }
+  .cmp tbody tr:nth-child(even) td { background:var(--sf-light-bg); }
+  .cmp .issue { font-family:var(--font-heading); font-size:13px; color:var(--sf-navy); }
+  .cmp .val { color:var(--client-dark); }
+  .sz-tag { font-size:10px; margin-right:6px; vertical-align:middle; }
+  .hint { font-size:12px; color:var(--sf-text-weak); margin:-4px 0 10px; }
+  .stage { display:grid; grid-template-columns: 1.05fr 1.15fr; gap:16px; flex:1; min-height:0; }
+  .issue-list { display:flex; flex-direction:column; gap:8px; }
+  .issue-btn { text-align:left; background:#fff; border:1px solid var(--sf-cloud-80); border-radius:var(--radius-md); padding:10px 14px; cursor:pointer; box-shadow:var(--shadow-brand); font-family:var(--font-body); color:var(--sf-text); transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+  .issue-btn:hover, .issue-btn:focus-visible, .issue-btn.is-on { border-color:var(--client-primary); outline:none; box-shadow:0 0 0 2px rgba(46,125,50,.25), var(--shadow-brand); }
+  .issue-btn.is-on { background:var(--ext-teal-95); }
+  .issue-btn .name { font-family:var(--font-heading); font-size:15px; color:var(--sf-navy); display:block; margin-top:2px; }
+  .issue-btn .blurb { font-size:12px; color:var(--sf-text-weak); margin-top:4px; line-height:1.35; }
+  .sol { background:#fff; border-radius:var(--radius-md); box-shadow:var(--shadow-brand); padding:20px 22px; border-left:6px solid var(--client-primary); display:flex; flex-direction:column; min-height:0; }
+  .sol-kicker { font-family:var(--font-heading); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--client-primary); }
+  .sol h3 { font-size:20px; margin:6px 0 10px; }
+  .sol p { font-size:15px; line-height:1.45; }
+  .sol-empty { color:var(--sf-text-weak); font-size:15px; }
+  .lane-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px; }
+  .lane-tab { position:relative; overflow:hidden; text-align:left; cursor:pointer; background:#fff; border:1px solid var(--sf-cloud-80); border-radius:var(--radius-md); padding:12px 14px 13px; box-shadow:var(--shadow-brand); font-family:var(--font-body); color:var(--sf-text); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .lane-tab::after { content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
+  .lane-tab:hover, .lane-tab:focus-visible, .lane-tab.is-on { outline:none; border-color:var(--accent); transform:translateY(-2px); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent), var(--shadow-brand); }
+  .lane-tab.is-on::after, .lane-tab:hover::after { transform:scaleX(1); }
+  .lane-tab .lane-step { font-family:var(--font-heading); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .lane-tab .lane-name { display:block; font-family:var(--font-heading); font-size:17px; color:var(--sf-navy); margin:3px 0 2px; }
+  .lane-tab .lane-weeks { font-family:var(--font-heading); font-size:13px; color:var(--accent); }
+  .lane-tab .lane-sub { display:block; font-size:11.5px; color:var(--sf-text-weak); margin-top:4px; line-height:1.35; }
+  .lane-tab[data-lane="trad"]      { --accent:#4A5578; }
+  .lane-tab[data-lane="assisted"]  { --accent:var(--sf-blue); }
+  .lane-tab[data-lane="native"]    { --accent:var(--client-primary); }
+  .gantt { background:#fff; border-radius:var(--radius-md); box-shadow:var(--shadow-brand); padding:12px 16px 8px; margin-bottom:14px; }
+  .gantt-row { display:grid; grid-template-columns:132px 1fr; align-items:center; gap:12px; margin-bottom:10px; }
+  .gantt-lbl { font-size:11.5px; color:var(--sf-text-weak); text-align:right; }
+  .gantt-track { position:relative; height:24px; background:var(--sf-light-bg); border-radius:999px; }
+  .gantt-bar { position:absolute; top:0; bottom:0; border-radius:999px; display:flex; align-items:center; justify-content:flex-end; padding-right:9px; color:#fff; font-size:11px; font-family:var(--font-heading); transition:opacity .2s ease, filter .2s ease; }
+  .gantt-bar--trad     { background:#4A5578; }
+  .gantt-bar--assisted { background:repeating-linear-gradient(135deg,var(--sf-blue),var(--sf-blue) 7px,#4E93FE 7px,#4E93FE 14px); }
+  .gantt-bar--native   { background:linear-gradient(90deg,var(--client-dark),var(--client-primary)); }
+  .gantt.dim .gantt-bar { opacity:.28; filter:saturate(.4); }
+  .gantt.dim .gantt-bar.is-on { opacity:1; filter:none; }
+  .gantt-scale { display:flex; justify-content:space-between; font-size:10px; color:var(--sf-text-weak); border-top:1px solid var(--sf-light-bg); padding-top:4px; margin-top:2px; }
+  .lane-detail { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; flex:1; min-height:0; }
+  .ld { background:#fff; border-radius:var(--radius-md); box-shadow:var(--shadow-brand); padding:13px 15px; border-top:3px solid var(--accent, var(--sf-blue)); }
+  .ld h4 { font-family:var(--font-heading); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--sf-text-weak); margin-bottom:6px; }
+  .ld p { font-size:13px; line-height:1.42; color:var(--sf-text); }
+  .flag { display:inline-block; font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:1px 7px; border-radius:999px; background:var(--sf-warn-bg); color:var(--sf-warn); margin-left:6px; vertical-align:middle; }
+  .lane-ask { margin-top:14px; background:var(--sf-ok-bg); border-left:4px solid var(--sf-ok); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:11px 16px; font-size:14px; }
+  .lane-ask strong { font-family:var(--font-heading); color:var(--sf-navy); }
+  .cover { justify-content:center; background:linear-gradient(135deg,#fff,var(--sf-bg)); }
+  .cover .slide-title { font-size:var(--fs-title); color:var(--sf-navy); }
+  .cover .slide-eyebrow { color:var(--sf-blue); }
+  .cover--hero { justify-content:space-between; padding:52px 64px; color:#fff; overflow:hidden; background:linear-gradient(135deg,#001E5B 0%,#022AC0 58%,#0B4FE3 100%); }
+  .cover--hero::before { content:''; position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px); background-size:64px 64px; }
+  .cover--hero::after { content:''; position:absolute; width:640px; height:640px; right:-180px; bottom:-280px; border-radius:50%; pointer-events:none; background:radial-gradient(circle,rgba(0,179,255,.34),transparent 65%); }
+  .cover--hero > * { position:relative; z-index:1; }
+  .cv-lockup { display:flex; align-items:center; gap:24px; }
+  .cv-logo { display:flex; align-items:center; gap:12px; }
+  .cv-wm { font-family:var(--font-heading); font-size:21px; color:#fff; line-height:1.1; }
+  .cv-wm small { display:block; font-family:var(--font-body); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.6); margin-top:3px; }
+  .cv-div { width:1px; height:40px; background:rgba(255,255,255,.28); }
+  .cv-eyebrow { font-family:var(--font-heading); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--sf-cloud); }
+  .cv-title { font-size:50px; color:#fff; max-width:930px; margin:14px 0 16px; }
+  .cv-sub { font-size:18px; line-height:1.5; color:rgba(255,255,255,.82); max-width:780px; }
+  .cv-meta { display:flex; gap:10px; flex-wrap:wrap; margin-top:26px; }
+  .cv-chip { display:flex; align-items:baseline; gap:7px; padding:7px 15px; border-radius:999px; font-size:13px; color:rgba(255,255,255,.85); background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); }
+  .cv-chip b { font-family:var(--font-heading); font-size:15px; color:var(--sf-cloud); }
+  .cv-foot { display:flex; justify-content:space-between; align-items:flex-end; font-size:12.5px; color:rgba(255,255,255,.62); letter-spacing:.04em; }
+  .nav { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); display:flex; gap:8px; align-items:center; background:rgba(0,30,91,.9); border-radius:999px; padding:8px 16px; z-index:50; transition:opacity .4s ease; }
+  .nav.idle { opacity:0; pointer-events:none; }
+  .nav button { background:var(--sf-blue); color:#fff; border:none; border-radius:999px; padding:6px 14px; cursor:pointer; font-family:var(--font-heading); }
+  .nav span { color:#fff; font-size:13px; padding:0 8px; }
+  .slide-num { position:absolute; bottom:24px; right:32px; font-size:12px; color:var(--sf-text-weak); }
+  .bc-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .bc-stat { background:#fff; border-radius:var(--radius-md); box-shadow:var(--shadow-brand); padding:13px 16px 14px; border-top:4px solid var(--accent); }
+  .bc-stat:nth-child(1) { --accent:var(--sf-container); --tint:var(--sf-light-bg); }
+  .bc-stat:nth-child(2) { --accent:var(--sf-blue); --tint:var(--sf-light-bg); }
+  .bc-stat:nth-child(3) { --accent:var(--ext-teal); --tint:var(--ext-teal-95); }
+  .bc-stat:nth-child(4) { --accent:var(--sf-ok); --tint:var(--sf-ok-bg); }
+  .bc-top { display:flex; align-items:center; gap:11px; }
+  .bc-num { font-family:var(--font-heading); font-size:32px; color:var(--accent); line-height:1.05; }
+  .bc-lbl { font-size:12.5px; color:var(--sf-text-weak); margin-top:5px; line-height:1.35; }
+  .bc-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; flex:1; min-height:0; margin-top:14px; }
+  .bc-card { background:#fff; border-radius:var(--radius-md); box-shadow:var(--shadow-brand); padding:18px 20px; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+  .bc-hd { display:flex; align-items:center; gap:11px; margin-bottom:9px; }
+  .bc-card h3 { font-size:17px; }
+  .bc-card p { font-size:13.5px; line-height:1.48; color:var(--sf-text-weak); }
+  .bc-card ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5}.bc-card li{margin-bottom:4px}
+  .ic { display:grid; place-items:center; border-radius:9px; flex:0 0 auto; background:var(--tint,var(--sf-light-bg)); color:var(--accent,var(--sf-blue)); }
+  .ic svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .ic-32 { width:32px; height:32px; } .ic-32 svg { width:18px; height:18px; }
+  .ic-22 { width:22px; height:22px; border-radius:6px; } .ic-22 svg { width:13px; height:13px; }
+  .tb{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:8px;overflow:hidden;box-shadow:var(--shadow-brand)}
+  .tb th{font-family:var(--font-heading);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px 14px;text-align:left;background:var(--sf-navy);color:#fff}
+  .tb th:last-child{background:var(--client-primary)}
+  .tb td{padding:10px 14px;font-size:13px;line-height:1.4;color:var(--sf-text);vertical-align:top;border-top:1px solid var(--sf-light-bg)}
+  .tb tbody tr:nth-child(even) td{background:var(--sf-light-bg)}.tb td:first-child{font-family:var(--font-heading);color:var(--sf-navy);width:22%}
+  @media print { @page { size:1280px 720px; margin:0; } html,body { background:#fff; width:1280px; height:auto; display:block; overflow:visible; } .slide { display:flex !important; page-break-after:always; box-shadow:none; transform:none !important; } .slide:last-of-type { page-break-after:auto; } .nav, .slide-num { display:none; } }
+</style>
+</head>
+<body>
+<section class="slide cover cover--hero active"><div class="cv-lockup"><div class="cv-logo">
+        <svg viewBox="0 0 120 80" width="66" height="44" role="img" aria-label="Salesforce">
+          <g fill="#00B3FF">
+            <circle cx="24" cy="46" r="20"/><circle cx="46" cy="30" r="25"/>
+            <circle cx="80" cy="43" r="22"/><rect x="22" y="40" width="72" height="26" rx="13"/>
+          </g>
+        </svg>
+        <span class="cv-wm">salesforce<small>Professional Services</small></span>
+      </div><span class="cv-div" aria-hidden="true"></span><div class="cv-logo"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="NICE"><rect x="2" y="2" width="44" height="44" rx="12" fill="#001E5B"/><text x="24" y="31" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="sans-serif">N</text></svg><span class="cv-wm">NICE<small>CXone Production</small></span></div></div>
+<div><div class="cv-eyebrow">Revenue Cloud modernization · Phase 1 proposal</div><h1 class="cv-title">From legacy CPQ complexity to Revenue Cloud, delivered three ways</h1>
+<p class="cv-sub">Consolidating NICE's commercial estate on Salesforce Revenue Cloud Advanced, with traditional, AI-augmented and AI-native delivery timelines side by side.</p>
+<div class="cv-meta"><span class="cv-chip"><b>9,880</b> active products</span><span class="cv-chip"><b>481</b> line quotes</span><span class="cv-chip"><b>11,547</b> amendments a year</span><span class="cv-chip"><b>18–36</b> weeks, not 30–56</span></div></div>
+<div class="cv-foot"><span>Salesforce Professional Services · Directional, pre-SOW</span><span>← → to navigate</span></div></section><section class="slide"><div class="slide-eyebrow">NICE · Revenue Cloud Advanced · Customer context</div><h2 class="slide-title">A commercial estate where depth, not breadth, drives the work</h2><p class="hint">CXone Production figures, September 2026. Excludes the second Salesforce instance and Oracle.</p><div class="bc-stats"><div class="bc-stat"><div class="bc-top"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></span><div class="bc-num">9,880</div></div><div class="bc-lbl">active products; 3,625 quoted in 12 months</div></div><div class="bc-stat"><div class="bc-top"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg></span><div class="bc-num">11,547</div></div><div class="bc-lbl">amendments a year vs 7,720 new-business quotes</div></div><div class="bc-stat"><div class="bc-top"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM9 14l2 2 4-4"/></svg></span><div class="bc-num">402,912</div></div><div class="bc-lbl">subscriptions (180,757 active); 204,863 assets</div></div><div class="bc-stat"><div class="bc-top"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M4 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5M9.5 6a3 3 0 100 6 3 3 0 000-6"/></svg></span><div class="bc-num">615</div></div><div class="bc-lbl">active quoting users, of about 2,000 licensed</div></div></div><div class="bc-cards"><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></span><h3>Catalog and bundles</h3></div><ul><li>1,712 bundle parents, nesting 2–3 levels</li><li>Largest bundle: 557 options (illustrative norm: 20)</li><li>1,262 product rules, 5,650 conditions, 2,071 actions</li></ul></div><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M12 9a3 3 0 100 6 3 3 0 000-6M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><h3>Pricing and approvals</h3></div><ul><li>43 price books; 3 carry 83% of quotes</li><li>8 currencies; 171 price rules, 750 actions</li><li>84 active approval triggers in 6 chains</li></ul></div><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM9 14l2 2 4-4"/></svg></span><h3>Landscape</h3></div><ul><li>2 Salesforce instances plus 1 Oracle perpetual estate</li><li>QuotExpert guided selling on top of CPQ</li><li>Cadebill handles billing and rating</li></ul></div></div><span class="slide-num"></span></section>
+<section class="slide"><div class="slide-eyebrow">NICE · Revenue Cloud Advanced · Pain points</div><h2 class="slide-title">Four problems the move to RCA has to solve</h2><p class="hint">Negotiated renewal is also unsupported anywhere today, so it is net-new build.</p><table class="tb"><thead><tr><th>Issue</th><th>At NICE today</th><th>RCA answer</th></tr></thead><tbody><tr><td>Bundle depth and line scale</td><td>557-option bundle and 481-line quotes (norm: 20 options). Slow recalculation, seller friction.</td><td>Transaction line editor built for 400+ lines; proven in a pilot first.</td></tr><tr><td>Amendment journey</td><td>11,547 amendments outnumber new business 1.5:1. Proration errors and repeated approvals.</td><td>Amendments sized and tested as the primary journey.</td></tr><tr><td>Catalog and rule bloat</td><td>68 uncontrolled product families, 63% of products dormant, 5,650 rule conditions.</td><td>Rationalize the catalog before build; re-express rules as pricing procedures.</td></tr><tr><td>Billing coupling</td><td>Cadebill interface is hard-wired to the SBQQ model, bi-directional.</td><td>Rebuild the interface as new work, not reuse.</td></tr></tbody></table><span class="slide-num"></span></section>
+<section class="slide"><div class="slide-eyebrow">NICE · Revenue Cloud Advanced · Target state</div><h2 class="slide-title">Three sources converge on one governed RCA foundation</h2><p class="hint">Phase 2 (second instance) and Phase 3 (Oracle) are separate and undecided.</p><div class="bc-cards"><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3l9-16zM12 10v4M12 17h.01"/></svg></span><h3>1. Current state</h3></div><ul><li>3 quoting sources (2 Salesforce, 1 Oracle)</li><li>43 overlay price books</li><li>QuotExpert wizard</li><li>Contract object unreliable: 16,696 Draft, 275 Activated</li></ul></div><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M12 9a3 3 0 100 6 3 3 0 000-6M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><h3>2. Convergence (Phase 1)</h3></div><ul><li>CXone Production moves to RCA</li><li>Prune dormant products and unused books</li><li>Re-express CPQ rules as pricing procedures</li><li>Rebuild the Cadebill integration</li></ul></div><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg></span><h3>3. Target RCA state</h3></div><ul><li>One product catalog, RCA as master</li><li>Line editor tuned for 400+ lines</li><li>Automated CPI renewals and negotiated renewal</li><li>Net-new order capture and orchestration</li></ul></div></div><span class="slide-num"></span></section>
+<section class="slide"><div class="slide-eyebrow">NICE · Revenue Cloud Advanced · Delivery approach</div><h2 class="slide-title">Same scope, three lanes: the AI-native lane changes the operating model</h2><p class="hint">Hover a lane to open it. Click or Tab to pin.</p><div class="lane-tabs" role="tablist"><button type="button" class="lane-tab" role="tab" aria-selected="false" data-lane="trad"><span class="lane-step">Lane 01</span><span class="lane-name">Traditional</span><span class="lane-weeks">30–56 weeks</span><span class="lane-sub">People do all the work. Governance at phase gates.</span></button><button type="button" class="lane-tab" role="tab" aria-selected="false" data-lane="assisted"><span class="lane-step">Lane 02</span><span class="lane-name">AI-augmented</span><span class="lane-weeks">27–51 weeks</span><span class="lane-sub">Same plan, faster drafting. Copilots inside the process.</span></button><button type="button" class="lane-tab is-on" role="tab" aria-selected="true" data-lane="native"><span class="lane-step">Lane 03 · Recommended</span><span class="lane-name">AI-native</span><span class="lane-weeks">18–36 weeks</span><span class="lane-sub">Scope becomes intents. Agents draft; humans govern.</span></button></div><div class="gantt dim" id="gantt"><div class="gantt-row"><div class="gantt-lbl">Traditional</div><div class="gantt-track"><div class="gantt-bar gantt-bar--trad" data-bar="trad" style="left:50.0%;width:43.3%;">30–56 wks</div></div></div><div class="gantt-row"><div class="gantt-lbl">AI-augmented</div><div class="gantt-track"><div class="gantt-bar gantt-bar--assisted" data-bar="assisted" style="left:45.0%;width:40.0%;">27–51 wks</div></div></div><div class="gantt-row"><div class="gantt-lbl">AI-native</div><div class="gantt-track"><div class="gantt-bar gantt-bar--native" data-bar="native" style="left:30.0%;width:30.0%;">18–36 wks</div></div></div><div class="gantt-scale"><span>0</span><span>15</span><span>30</span><span>45</span><span>60 weeks</span></div></div><div class="lane-detail" id="laneDetail"><div class="ld"><h4><span class="ic ic-22"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></span>Operating model</h4><p id="ld-model"></p></div><div class="ld"><h4><span class="ic ic-22"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 10-16 0M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></span>Human gates</h4><p id="ld-gates"></p></div><div class="ld"><h4><span class="ic ic-22"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM9 14l2 2 4-4"/></svg></span>Duration basis</h4><p id="ld-ev"></p></div><div class="ld"><h4><span class="ic ic-22"><svg viewBox="0 0 24 24"><path d="M12 9a3 3 0 100 6 3 3 0 000-6M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span>Watch-out</h4><p id="ld-risk"></p></div></div><div class="lane-ask"><strong>Recommendation:</strong> run Phase 1 in the AI-native lane, and fund the readiness it depends on: approved AI tooling, a design-authority cadence and a rationalized catalog.</div><span class="slide-num"></span></section>
+<section class="slide"><div class="slide-eyebrow">NICE · Revenue Cloud Advanced · Operating model</div><h2 class="slide-title">Who does what changes in every lane</h2><table class="tb"><thead><tr><th>Activity</th><th>Traditional</th><th>AI-augmented</th><th>AI-native</th></tr></thead><tbody><tr><td>Business analysis</td><td>Human, manual</td><td>Human with AI assist</td><td>AI drafts intent, human signs off</td></tr><tr><td>Architecture and design</td><td>Human architect</td><td>Human architect</td><td>Human governs; owns the safety gate</td></tr><tr><td>Rule and pricing configuration</td><td>Human configurator</td><td>Human with AI assist</td><td>AI generates, human verifies</td></tr><tr><td>Custom LWC and Apex</td><td>Human developer</td><td>Human with copilot</td><td>AI generates, human reviews</td></tr><tr><td>Cadebill integration</td><td>Human developer</td><td>Human with copilot</td><td>AI drafts contract spec, human builds</td></tr><tr><td>Test scripting and execution</td><td>Manual QA</td><td>Human with AI-generated scripts</td><td>Automated test synthesis</td></tr><tr><td>Data migration and cleanse</td><td>Human data lead</td><td>Human with AI scripting</td><td>AI pattern match, human audit</td></tr></tbody></table><span class="slide-num"></span></section>
+<section class="slide"><div class="slide-eyebrow">NICE · Revenue Cloud Advanced · Phase 1 plan</div><h2 class="slide-title">The estimated plan runs 92 weeks, with go-live at week 84</h2><p class="hint">Weeks are relative to kickoff; target go-live FY27/28. Phase 1 covers CXone Production only.</p><div class="gantt"><div class="gantt-row"><div class="gantt-lbl">Discovery</div><div class="gantt-track"><div class="gantt-bar gantt-bar--native is-on" style="left:0.0%;width:13.0%;">Wk 1–12</div></div></div><div class="gantt-row"><div class="gantt-lbl">Design</div><div class="gantt-track"><div class="gantt-bar gantt-bar--native is-on" style="left:13.0%;width:17.4%;">Wk 13–28</div></div></div><div class="gantt-row"><div class="gantt-lbl">Build &amp; QA</div><div class="gantt-track"><div class="gantt-bar gantt-bar--native is-on" style="left:30.4%;width:43.5%;">Wk 29–68</div></div></div><div class="gantt-row"><div class="gantt-lbl">UAT &amp; deployment</div><div class="gantt-track"><div class="gantt-bar gantt-bar--native is-on" style="left:69.6%;width:21.7%;">Wk 65–84</div></div></div><div class="gantt-row"><div class="gantt-lbl">Hypercare</div><div class="gantt-track"><div class="gantt-bar gantt-bar--native is-on" style="left:91.3%;width:8.7%;">Wk 85–92</div></div></div><div class="gantt-scale"><span>0</span><span>23</span><span>46</span><span>69</span><span>92 weeks</span></div></div><div class="lane-ask"><strong>Two baselines to reconcile:</strong> this 92-week plan covers the full estimated effort. The 18–36 and 30–56 week ranges come from the pre-sales sizing for a 7–9 person team. Agree which one goes into the SOW. Catalog cleanup is not yet in either plan.</div><span class="slide-num"></span></section>
+<section class="slide"><div class="slide-eyebrow">NICE · Revenue Cloud Advanced · Effort and team</div><h2 class="slide-title">About 284–386 person-weeks, concentrated in 12 high-complexity items</h2><p class="hint">Complexity bands from the Phase 1 discussion document; total from the pre-sales sizing.</p><div class="bc-stats"><div class="bc-stat"><div class="bc-top"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M12 9a3 3 0 100 6 3 3 0 000-6M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><div class="bc-num">283.5–386</div></div><div class="bc-lbl">person-weeks across 8 estimator modules</div></div><div class="bc-stat"><div class="bc-top"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3l9-16zM12 10v4M12 17h.01"/></svg></span><div class="bc-num">116–151</div></div><div class="bc-lbl">high complexity: 12 items (line editor, amendments, renewals)</div></div><div class="bc-stat"><div class="bc-top"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM9 14l2 2 4-4"/></svg></span><div class="bc-num">80–115</div></div><div class="bc-lbl">medium: 18 items (approvals, quote documents)</div></div><div class="bc-stat"><div class="bc-top"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></span><div class="bc-num">72.5–98</div></div><div class="bc-lbl">low: 66 items (standard catalog, pricing, workflow)</div></div></div><div class="bc-cards"><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M4 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5M9.5 6a3 3 0 100 6 3 3 0 000-6"/></svg></span><h3>Salesforce team</h3></div><ul><li>Senior technical and solution architects</li><li>Build track: 2 technical architects, 5 consultants</li><li>Data migration: 1 architect, 2 senior consultants</li><li>QA lead plus 3 consultants, DevOps at cutover, PM</li></ul></div><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM9 14l2 2 4-4"/></svg></span><h3>NICE commitments</h3></div><ul><li>Product, sales ops and contract owners in discovery</li><li>Architect and data owners through design</li><li>Client PM throughout</li><li>SMEs full-time in UAT, weeks 73–90</li></ul></div><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3l9-16zM12 10v4M12 17h.01"/></svg></span><h3>Dependency</h3></div><ul><li>The plan holds only if SMEs test full-time</li><li>Catalog cleanup may move the start date</li><li>Start date must land in the FY27/28 window</li></ul></div></div><span class="slide-num"></span></section>
+<section class="slide"><div class="slide-eyebrow">NICE · Revenue Cloud Advanced · Risks</div><h2 class="slide-title">Prove the eight riskiest scenarios before the estimate is fixed</h2><p class="hint">Items 1–4 should be proven in a conference-room pilot.</p><table class="tb"><thead><tr><th>Scenario</th><th>Why it matters</th><th>What to confirm</th></tr></thead><tbody><tr><td>Bundle depth</td><td>557 options nested 2–3 levels</td><td>Configure and price in acceptable runtime</td></tr><tr><td>Quote line scale</td><td>481 lines with full repricing; mass edit and add</td><td>Performance on 400+ line quotes</td></tr><tr><td>Amendment fidelity</td><td>11,547 a year with proration</td><td>Add, remove, swap and term change on live subscriptions</td></tr><tr><td>Negotiated renewal</td><td>Unsupported today</td><td>Native RCA capability or custom build</td></tr><tr><td>Line-level discount and partial removal</td><td>CPQ handles poorly</td><td>RCA behaviour before design is committed</td></tr><tr><td>Lifecycle migration</td><td>402,912 subscriptions, 204,863 assets</td><td>Traceability preserved in the RCA model</td></tr><tr><td>Usage pricing</td><td>Per-conversation AI SKUs with minimums</td><td>Override behaviour</td></tr><tr><td>Guided selling</td><td>QuotExpert in production</td><td>Native RCA or custom LWC layer</td></tr></tbody></table><span class="slide-num"></span></section>
+<section class="slide"><div class="slide-eyebrow">NICE · Revenue Cloud Advanced · Decisions</div><h2 class="slide-title">Six decisions to close before this becomes a priced SOW</h2><div class="bc-cards"><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></span><h3>Scope</h3></div><ul><li>Second instance (Actimize) in or out; price Phase 1 separately</li><li>Oracle perpetual estate timing</li><li>CLM features (clauses, redlining, obligations) in or out</li></ul></div><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M12 9a3 3 0 100 6 3 3 0 000-6M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><h3>Design</h3></div><ul><li>Negotiated renewals: native RCA or custom</li><li>Retire QuotExpert or port to LWC</li><li>Cadebill future role; price book consolidation</li></ul></div><div class="bc-card"><div class="bc-hd"><span class="ic ic-32"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg></span><h3>Sequencing</h3></div><ul><li>Fund catalog rationalization ahead of build (37% of catalog used)</li><li>Confirm start date and SME commitment</li><li>History depth for migration</li></ul></div></div><div class="lane-ask"><strong>Next step:</strong> confirm the start date and the negotiated-renewal decision, then convert this directional view into a priced Statement of Work.</div><span class="slide-num"></span></section>
+<div class="nav"><button onclick="go(-1)">← Prev</button><span id="count"></span><button onclick="go(1)">Next →</button></div>
+<script>(function(){var L={trad:{accent:'#4A5578',model:'Human-led analysis, design, configuration and code. All execution sits with people; standard CI/CD only.',gates:'Phase-gate reviews at the end of each stage.',ev:'30–56 weeks, from the pre-sales sizing for a 7–9 person team.',risk:'The riskiest items (557-option bundles, 481-line quotes, the Cadebill rebuild) are proven late.'},assisted:{accent:'#066AFE',model:'Humans lead and author; copilots help with code completion and test scripts. The plan shape and roster do not change.',gates:'Standard code review plus prompt guidelines; humans review all AI output.',ev:'About 27–51 weeks, a 10–15% gain on drafting, per the pre-sales deck.',risk:'Speeds up drafting but leaves the calendar shape largely unchanged.'},native:{accent:'#2E7D32',model:'Scope becomes intents. Agents generate metadata, Apex and tests; architects govern and approve.',gates:'Continuous automated verification plus a named human sign-off at every gate.',ev:'18–36 weeks, about 35–40% calendar compression, per the pre-sales deck.',risk:'Needs readiness first: approved AI tooling, a design-authority cadence, precisely framed intents and a rationalized catalog.'}};var tabs=[].slice.call(document.querySelectorAll('.lane-tab')),bars=[].slice.call(document.querySelectorAll('#gantt .gantt-bar')),cards=[].slice.call(document.querySelectorAll('.lane-detail .ld'));function pick(k){var d=L[k];tabs.forEach(function(x){var o=x.dataset.lane==k;x.classList.toggle('is-on',o);x.setAttribute('aria-selected',o)});bars.forEach(function(b){b.classList.toggle('is-on',b.dataset.bar==k)});cards.forEach(function(c){c.style.setProperty('--accent',d.accent)});['model','gates','ev','risk'].forEach(function(f){document.getElementById('ld-'+f).textContent=d[f]})}tabs.forEach(function(x){var k=x.dataset.lane;['mouseenter','focus','click'].forEach(function(e){x.addEventListener(e,function(){pick(k)})})});pick('native')})();</script><script>const slides = [...document.querySelectorAll('.slide')];let i = 0;function fit(){ document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1280, innerHeight/720));}addEventListener('resize', fit); fit();const nav = document.querySelector('.nav'); let idleTimer; function wake(){ nav.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(()=>nav.classList.add('idle'), 2500); }['mousemove','keydown','touchstart'].forEach(ev=>addEventListener(ev, wake)); wake(); function show(n){ i = Math.max(0, Math.min(slides.length-1, n)); slides.forEach((s,k)=>s.classList.toggle('active', k===i)); document.getElementById('count').textContent = (i+1)+' / '+slides.length; slides.forEach((s,k)=>{const n=s.querySelector('.slide-num'); if(n) n.textContent=k+1;}); } function go(d){ show(i+d); } addEventListener('keydown', e=>{ if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault(); go(1);} if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault(); go(-1);} }); addEventListener('beforeprint', ()=>slides.forEach(s=>s.classList.add('active'))); addEventListener('afterprint', ()=>show(i)); show(0);</script>
+</body>
+</html>
